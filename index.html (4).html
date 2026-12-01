@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Target Shopping Rewards | $750 Reward Promotion</title>
+  <style>
+    :root {
+      --red: #cc092f;
+      --ink: #242424;
+      --muted: #777;
+      --line: #e7e7e7;
+      --pale: #f5f7fc;
+      --blue: #1768c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 40px;
+      color: var(--ink);
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .page { width: 100%; max-width: 430px; margin: 0 auto; }
+    .poll-card {
+      position: relative;
+      margin: 22px auto 0;
+      padding: 44px 23px 30px;
+      border: 1px solid #d6d6d6;
+      background: #fff;
+      text-align: center;
+    }
+    .reward-tag {
+      position: absolute;
+      top: -17px;
+      right: 3px;
+      transform: rotate(12deg);
+      padding: 9px 13px;
+      color: white;
+      background: var(--red);
+      box-shadow: 0 3px 8px #0002;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .3px;
+    }
+    h1 {
+      margin: 0 auto 13px;
+      color: #b90d2e;
+      font-size: 23px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    .topic {
+      margin: 0 0 25px;
+      color: #999;
+      font-size: 13px;
+      font-style: italic;
+    }
+    .topic strong { color: var(--blue); font-weight: 500; }
+    .question {
+      margin: 0 auto 21px;
+      max-width: 330px;
+      font-size: 19px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .choices { display: grid; gap: 10px; }
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      width: 100%;
+      min-height: 55px;
+      padding: 10px 17px;
+      border: 1px solid #d6d9e0;
+      border-radius: 999px;
+      color: #252525;
+      background: var(--pale);
+      font: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color .15s, background .15s, transform .15s;
+    }
+    .choice:hover { border-color: var(--red); transform: translateY(-1px); }
+    .choice[aria-pressed="true"] {
+      border: 2px solid var(--red);
+      background: #fff5f7;
+    }
+    .choice-icon {
+      display: inline-grid;
+      width: 31px;
+      flex: 0 0 31px;
+      place-items: center;
+      color: var(--red);
+    }
+    .choice-icon svg { width: 28px; height: 28px; }
+    .disclosure {
+      margin: 15px 3px 0;
+      color: #777;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+    .divider { height: 1px; margin: 39px 0 24px; background: #ccc; }
+    .notice {
+      margin: 0 auto;
+      max-width: 390px;
+      color: #333;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .notice strong { color: var(--red); }
+    .cta-wrap { margin: 25px 0 0; text-align: center; }
+    .cta {
+      display: inline-block;
+      min-width: 210px;
+      padding: 15px 24px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--blue);
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 3px 8px #1768c733;
+      transition: background .15s, transform .15s;
+    }
+    .cta:hover { background: #1056a8; transform: translateY(-1px); }
+    .cta[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+
+    .reviews { margin: 34px auto 0; max-width: 430px; }
+    .reviews h2 {
+      margin: 0 0 7px;
+      color: #242424;
+      font-size: 21px;
+      text-align: center;
+    }
+    .reviews-note {
+      margin: 0 0 16px;
+      color: #777;
+      font-size: 11px;
+      text-align: center;
+    }
+    .review-card {
+      overflow: hidden;
+      margin: 0 0 13px;
+      border: 1px solid #35a9d8;
+      border-radius: 9px;
+      background: #fff;
+    }
+    .review-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 14px 5px;
+      font-size: 13px;
+    }
+    .review-top small { display: block; margin-top: 2px; color: #888; font-size: 10px; }
+    .avatar {
+      display: grid;
+      width: 26px; height: 26px;
+      flex: 0 0 26px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: #76aee8;
+      font-weight: 700;
+    }
+    .stars { margin-left: auto; color: #00a878; letter-spacing: 2px; font-size: 16px; }
+    .review-card > p {
+      min-height: 65px;
+      margin: 8px 14px 13px;
+      color: #555;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .trust-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 13px;
+      color: #fff;
+      background: #00a878;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+
+    .program-terms { margin-bottom: 15px; text-align: left; }
+    .program-terms p { margin: 0 0 9px; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px 13px;
+      margin: 13px 0;
+    }
+    .footer-links a { color: #555; text-decoration: underline; }
+    .fine-print p { margin: 9px 0; }
+
+    .fine-print {
+      margin: 28px auto 0;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+      color: #777;
+      font-size: 11px;
+      line-height: 1.55;
+      text-align: center;
+    }
+    .fine-print a { color: inherit; }
+    @media (max-width: 380px) {
+      body { padding: 22px 12px 30px; }
+      .poll-card { padding: 40px 15px 24px; }
+      h1 { font-size: 21px; }
+      .question { font-size: 18px; }
+      .choice { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="poll-card" aria-labelledby="headline">
+      <div class="reward-tag" aria-label="750 dollar reward">$750<br><small style="font-size:11px;letter-spacing:.5px">REWARD</small></div>
+      <p class="eyebrow">INDEPENDENT SHOPPING REWARDS PROMOTION</p>
+      <h1 id="headline">Target Shopping Rewards</h1>
+      <p class="topic">Shopping topic: <strong>Target</strong></p>
+      <h2 class="question">What do you enjoy most about shopping at Target?</h2>
+
+      <div class="choices" role="group" aria-label="Choose your favorite shopping benefit">
+        <a class="choice" href="https://giftclick.org/?offer_id=1177&aff_id=154633&source=tiktok" target="_blank" rel="sponsored nofollow noopener">
+          <span class="choice-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 15 3l12 6-11 6L4 9Z"/><path d="M4 9v14l12 6V15"/><path d="M16 15 27 9v10"/><path d="m21 24 3 3 5-6"/></svg>
+          </span>
+          <span>Convenient Shopping</span>
+        </a>
+        <a class="choice" href="https://giftclick.org/?offer_id=1177&aff_id=154633&source=tiktok" target="_blank" rel="sponsored nofollow noopener">
+          <span class="choice-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2 7 17h8l-1 13 11-17h-8l1-11Z"/></svg>
+          </span>
+          <span>Deals &amp; Promotions</span>
+        </a>
+        <a class="choice" href="https://giftclick.org/?offer_id=1177&aff_id=154633&source=tiktok" target="_blank" rel="sponsored nofollow noopener">
+          <span class="choice-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14v14H5a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2h5Z"/><path d="M10 14 17 4c1-1 3 0 3 2l-1 7h7a3 3 0 0 1 3 4l-2 9a3 3 0 0 1-3 2H10"/></svg>
+          </span>
+          <span>Product Selection</span>
+        </a>
+      </div>
+      <p class="disclosure"></p>
+    </section>
+
+    <div class="divider"></div>
+<section class="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">Customer Feedback</h2>
+      <p class="reviews-note">Example layout only — these are not verified customer reviews.</p>
+
+      <article class="review-card">
+        <div class="review-top">
+          <span class="avatar">A</span>
+          <div><strong>Alex</strong></div>
+          <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        </div>
+        <p>Farthest thing from a scam. Greatest thing ever has really helped me when I'm in a tight spot financially.</p>
+        <div class="trust-bar"><span>Example</span><span>Customer feedback</span></div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-top">
+          <span class="avatar">M</span>
+          <div><strong>Michelle</strong></div>
+          <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        </div>
+        <p>Completed deals and got my $750 reward. I will be back again in 12 months. Awesome and i got some really good products out of it.</p>
+        <div class="trust-bar"><span>Example</span><span>Customer feedback</span></div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-top">
+          <span class="avatar">J</span>
+          <div><strong>Jordan</strong></div>
+          <span class="stars" aria-label="4 out of 5 stars">★★★★☆</span>
+        </div>
+        <p>I am surprised to say this is real. I signed up for a few different offers through their site and received a I virtual gift card worth $200!!</p>
+        <div class="trust-bar"><span>Example</span><span>Customer feedback</span></div>
+      </article>
+    </section>
+
+    
+    <footer class="fine-print">
+      <div class="program-terms">
+        <p><em>1 Deals may include mobile games and apps, subscription products and services, free trials and many more. Some of the Deals we offer are free, while many require a purchase to complete.</em></p>
+        <p><em>2 "Level" refers to a group of Deals. Each level requires you to complete a certain number of Deals to progress to the next level.</em></p>
+        <p><em>3 $5 Reward requires completion of one Level 1 and one Level 2 Deals. See Program Requirements.</em></p>
+        <p><em>4 $100 Reward requires completion of one Level 1, one Level 2 and three level 3 Deals. See Program Requirements.</em></p>
+        <p><em>5 $250 Reward requires completion of one Level 1, one Level 2, three level 3 Deals and five level 4 Deals. See Program Requirements.</em></p>
+        <p><em>6 Level 5 Reward value depends on the number of Deals completed. $500 Reward requires completion of one Level 1 Deal, one level 2 Deal, three Level 3 Deals, five Level 4 Deals, and five Level 5 Deals. $750 Reward requires completion of one Level 1 Deal, one level 2 Deal, three Level 3 Deals, five Level 4 Deals, and ten Level 5 Deals. $1000 Reward requires completion of one Level 1 Deal, one level 2 Deal, three Level 3 Deals, five Level 4 Deals, and fifteen Level 5 Deals. See Program Requirements.</em></p>
+      </div>
+
+      <p>Trade names or rights associated with all brands on this site are the property of their respective owners and are not affiliated with this promotion.</p>
+
+      <nav class="footer-links" aria-label="Program information">
+        <a href="https://contact.uplevelrewards.com/policies/page/rzu_program_requirements_?utm_source=footer-partial" target="_blank" rel="noopener">Program Requirements</a>
+        <a href="https://contact.uplevelrewards.com/policies/page/aup?utm_source=footer-partial" target="_blank" rel="noopener">Acceptable Use Policy</a>
+        <a href="https://contact.uplevelrewards.com/policies/page/about_our_program?utm_source=footer-partial" target="_blank" rel="noopener">About Our Program</a>
+        <a href="https://contact.uplevelrewards.com/contact.aspx?utm_source=footer-partial" target="_blank" rel="noopener">Member Support</a>
+        <a href="https://contact.uplevelrewards.com/Account/Login?utm_source=footer-partial" target="_blank" rel="noopener">Reward Status</a>
+        <a href="https://contact.uplevelrewards.com/policies/page/medicare_disclosure?utm_source=footer-partial" target="_blank" rel="noopener">Medicare Disclosure</a>
+        <a href="https://contact.uplevelrewards.com/policies/faq?utm_source=footer-partial" target="_blank" rel="noopener">FAQ</a>
+      </nav>
+
+      <p>© 2026 Weeklyrewards USA, LLC. All rights reserved.</p>
+      <p>CA Consumers: <a href="https://preferences.myprivacyrequest.com/?utm_source=footer-partial" target="_blank" rel="noopener">Your Privacy Choices</a> | <a href="https://contact.uplevelrewards.com/policies/privacy#notice?utm_source=footer-partial" target="_blank" rel="noopener">Notice of Collection</a></p>
+      <p>
+        <a href="https://contact.uplevelrewards.com/policies/privacy?utm_source=footer-partial" target="_blank" rel="noopener">Privacy Policy</a> |
+        <a href="https://contact.uplevelrewards.com/policies/terms?utm_source=footer-partial" target="_blank" rel="noopener">Terms &amp; Conditions</a> |
+        <a href="https://contact.uplevelrewards.com/unsub?utm_source=footer-partial" target="_blank" rel="noopener">Unsubscribe Email</a> |
+        <a href="https://contact.uplevelrewards.com/unsubphone?utm_source=footer-partial" target="_blank" rel="noopener">Unsubscribe Phone</a>
+      </p>
+    </footer>
+
+  </main>
+</body>
+</html>
